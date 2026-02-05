@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFPMart + USWDS | Modern Government Templates</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- USWDS 3.0 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/css/uswds.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Public+Sans:wght@400;600;700&family=Source+Serif+Pro:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- Global & Typography --- */
+        body {
+            font-family: 'Public Sans', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-serif {
+            font-family: 'Merriweather', 'Source Serif Pro', serif;
+        }
+
+        /* Override Bootstrap container */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 64rem !important;
+            }
+        }
+
+        /* --- Color Variables --- */
+        :root {
+            --primary-navy: #1a2b4b;
+            --accent-red: #d83933;
+            --accent-red-hover: #b52924;
+            --bg-light-blue: #eaf6ff;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* --- Header & Nav --- */
+        .top-header {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 1rem 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-secondary {
+            border-bottom: 1px solid #e1e1e1;
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-secondary a {
+            color: #565c65;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 2rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-secondary a:hover {
+            color: var(--primary-navy);
+        }
+
+        .nav-secondary a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-red);
+            transition: width 0.3s;
+        }
+
+        .nav-secondary a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section with Dynamic Effects --- */
+        .hero-section {
+            background: linear-gradient(135deg, #eaf6ff 0%, #ffffff 100%);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(216, 57, 51, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-20px, 30px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .typing-container {
+            display: inline-block;
+            color: var(--accent-red);
+        }
+
+        .usa-button--accent-warm {
+            background-color: var(--accent-red);
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            border-radius: 5px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(216, 57, 51, 0.3);
+        }
+
+        .usa-button--accent-warm:hover {
+            background-color: var(--accent-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 57, 51, 0.4);
+        }
+
+        /* --- Stats Counter --- */
+        .stats-section {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: 'Merriweather', serif;
+            color: white;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- Glassmorphism Feature Grid --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .feature-icon-circle {
+            width: 70px;
+            height: 70px;
+            background: rgb(216, 57, 51);
+            background: linear-gradient(135deg, rgba(216, 57, 51, 1) 0%, rgba(131, 23, 20, 1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(216, 57, 51, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover .feature-icon-circle {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* --- Template Gallery 3D Cards --- */
+        .gallery-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img-wrapper {
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+        }
+
+        .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* --- How It Works Timeline --- */
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-navy);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover .step-circle {
+            transform: scale(1.2);
+            background-color: var(--accent-red);
+        }
+
+        .step-line {
+            position: absolute;
+            left: 30px;
+            top: 60px;
+            bottom: -20px;
+            width: 2px;
+            background-color: #dee2e6;
+            z-index: 1;
+        }
+
+        .step-item:last-child .step-line {
+            display: none;
+        }
+
+        /* --- Testimonial / Logo Slider --- */
+        .logo-slider {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .logo-track {
+            display: inline-block;
+            animation: slide 20s linear infinite;
+        }
+
+        .logo-item {
+            display: inline-block;
+            margin: 0 30px;
+            color: #bdc3c7;
+            font-size: 2rem;
+            transition: color 0.3s;
+        }
+
+        .logo-item:hover {
+            color: var(--primary-navy);
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* --- Parallax CTA --- */
+        .parallax-cta {
+            background-image: linear-gradient(rgba(26, 43, 75, 0.9), rgba(26, 43, 75, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            padding: 8rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .usa-footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 3rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Official Government Banner -->
+    <div class="bg-light border-bottom" style="font-size: 0.75rem; background-color: #f0f0f0;">
+        <div class="container py-1 d-flex align-items-center flex-wrap">
+            <div class="d-flex align-items-center me-3">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/img/us_flag_small.png" alt="U.S. flag"
+                    class="me-2" style="height: 12px; width: auto;"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PHBhdGggZmlsbD0iI2JmMGEzMCIgZD0iTTAgMGgxNnYxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDJoMTZ2MUgwWm0wIDJoMTZ2MUgwWm0wIDJoMTZ2MUgwWiIvPjxwYXRoIGZpbGw9IiMwMDI4NjgiIGQ9Ik0wIDBoOHY3SDBaIi8+PC9zdmc+';">
+                <span class="text-secondary">An official U.S. Web Design System (USWDS) template for the United States
+                    government website.</span>
+            </div>
+            <a href="#" class="text-primary text-decoration-none fw-bold small">Here's how you know <i
+                    class="fa fa-chevron-down ms-1" style="font-size: 0.7em;"></i></a>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="header-title d-flex align-items-center" data-aos="fade-right">
+                <i class="fa fa-university me-2 text-info"></i> RFPMart + USWDS
+            </div>
+            <div class="search-container d-flex" data-aos="fade-left">
+                <button class="btn btn-outline-light btn-sm me-2">Log In</button>
+                <button class="btn" style="background-color: #d83933; color: white;">Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <div class="nav-secondary">
+        <div class="container">
+            <nav class="d-flex justify-content-start flex-wrap">
+                <a href="#">RFPMart.com</a>
+                <a href="index.html" class="text-primary-dark fw-bold">Home</a>
+                <a href="#">About</a>
+                <a href="#">Templates</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section text-center text-lg-start">
+        <div class="hero-blob"></div>
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="badge bg-primary-navy bg-opacity-10 text-primary fw-bold mb-3 px-3 py-2 rounded-pill border border-primary-subtle">
+                        <i class="fa fa-check-circle me-1"></i> New: USWDS 3.0 Support
+                    </div>
+                    <h1 class="display-3 fw-bold mb-3 lh-1">
+                        Build <span class="text-primary-navy">Government</span> Sites that are <span
+                            class="typing-container" id="typing-text"></span>
+                    </h1>
+                    <p class="lead text-secondary mb-4 pe-lg-5">
+                        Turn complex compliance requirements into stunning, accessible, and responsive websites in
+                        minutes. No coding depth required.
+                    </p>
+                    <div class="d-flex gap-3 flex-column flex-sm-row justify-content-center justify-content-lg-start">
+                        <a href="#" class="usa-button--accent-warm text-white text-decoration-none shadow-lg">Browse
+                            Templates</a>
+                        <a href="pricing.html"
+                            class="btn btn-outline-dark btn-lg px-4 py-3 fw-bold rounded-1 border-2">View Pricing</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200" data-aos-duration="1000">
+                    <img src="./assets/img/hero-illustration.svg"
+                        onerror="this.src='https://illustrations.popsy.co/amber/web-design.svg'"
+                        alt="Dashboard Illustration" class="img-fluid floating-img"
+                        style="filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Animated Stats Counter -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-sm-6" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="stat-item">
+                        <i class="fa fa-download fa-2x mb-3 text-info opacity-50"></i>
+                        <span class="stat-number" data-target="5000">0</span>
+                        <p class="h5 opacity-75">Downloads</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-item">
+                        <i class="fa fa-building fa-2x mb-3 text-info opacity-50"></i>
+                        <span class="stat-number" data-target="150">0</span>
+                        <p class="h5 opacity-75">Federal Agencies</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-item">
+                        <i class="fa fa-check-double fa-2x mb-3 text-info opacity-50"></i>
+                        <span class="stat-number" data-target="100">0</span>
+                        <p class="h5 opacity-75">% Compliant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Glassmorphism Features -->
+    <section class="py-5"
+        style="background-color: #f8f9fa; background-image: radial-gradient(#d1e7dd 1px, transparent 1px); background-size: 20px 20px;">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-3">Why Choose RFPMart?</h2>
+                <p class="text-secondary lead">Built on the foundation of the U.S. Web Design System.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="0">
+                    <div class="glass-card">
+                        <div class="feature-icon-circle">
+                            <i class="fa fa-universal-access"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Accessible by Default</h3>
+                        <p class="text-secondary text-justify">
+                            Every component is tested against Section 508 standards. WCAG 2.1 AA compliance is baked
+                            into the core of our CSS.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="glass-card">
+                        <div class="feature-icon-circle"
+                            style="background: linear-gradient(135deg, #1a2b4b 0%, #0d1627 100%);">
+                            <i class="fa fa-shield-alt"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Secure & Federal Ready</h3>
+                        <p class="text-secondary">
+                            Clean, semantic HTML that integrates easily with federal security mandates and FedRAMP
+                            authorized hosting environments.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="glass-card">
+                        <div class="feature-icon-circle"
+                            style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);">
+                            <i class="fa fa-code"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Developer Friendly</h3>
+                        <p class="text-secondary">
+                            Built with standard Bootstrap 5 and SCSS. No locking into proprietary frameworks. Export
+                            clean code instantly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive How It Works -->
+    <section class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold mb-4">Streamlined Workflow</h2>
+                    <p class="mb-5 text-secondary lead">From concept to compliant launch in three simple steps.</p>
+                    <a href="#" class="text-decoration-none fw-bold text-primary fs-5">
+                        Read full documentation <i class="fa fa-arrow-right ms-2 moving-arrow"></i>
+                    </a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ps-lg-5">
+                        <div class="step-item position-relative mb-5" data-aos="fade-up" data-aos-delay="0">
+                            <div class="step-line"></div>
+                            <div class="d-flex align-items-start">
+                                <div class="me-4 flex-shrink-0">
+                                    <div class="step-circle shadow">1</div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold">Select a Template</h4>
+                                    <p class="text-muted">Browse our gallery of agency-specific themes pre-configured
+                                        with USWDS components.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item position-relative mb-5" data-aos="fade-up" data-aos-delay="100">
+                            <div class="step-line"></div>
+                            <div class="d-flex align-items-start">
+                                <div class="me-4 flex-shrink-0">
+                                    <div class="step-circle shadow">2</div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold">Customize & Content</h4>
+                                    <p class="text-muted">Use our GUI or code editor to update colors, logos, and page
+                                        copy without breaking compliance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item position-relative" data-aos="fade-up" data-aos-delay="200">
+                            <div class="d-flex align-items-start">
+                                <div class="me-4 flex-shrink-0">
+                                    <div class="step-circle shadow">3</div>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold">Deploy Anywhere</h4>
+                                    <p class="text-muted">Export static HTML/CSS ready for Cloud.gov, GitHub Pages, or
+                                        your internal servers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 3D Template Showcase -->
+    <section class="py-5 bg-light-blue" style="background-color: #f1f8ff;">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="fw-bold display-6 mb-2">Featured Templates</h2>
+                    <p class="text-secondary mb-0">Start with a solid foundation.</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary rounded-pill px-4 fw-bold">View All</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card gallery-card h-100">
+                        <div class="gallery-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+                                alt="Agency Portal">
+                            <div class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark fw-bold">POPULAR
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Agency Intranet</h5>
+                            <p class="text-secondary small mb-3">Internal communication hub with secure document sharing
+                                layouts.</p>
+                            <a href="#" class="btn btn-sm btn-primary w-100 rounded-1">Preview</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card gallery-card h-100">
+                        <div class="gallery-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop"
+                                alt="Civic Hub">
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">City Hall Public</h5>
+                            <p class="text-secondary small mb-3">Citizen engagement platform with event calendars and
+                                report forms.</p>
+                            <a href="#" class="btn btn-sm btn-primary w-100 rounded-1">Preview</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card gallery-card h-100">
+                        <div class="gallery-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                                alt="Data Dashboard">
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Open Data Dashboard</h5>
+                            <p class="text-secondary small mb-3">Visualization-heavy template for presenting public
+                                dataset statistics.</p>
+                            <a href="#" class="btn btn-sm btn-primary w-100 rounded-1">Preview</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Infinite Logo Slider (Trust) -->
+    <section class="py-4 border-top border-bottom bg-white">
+        <div class="container">
+            <p class="text-center text-uppercase text-secondary small fw-bold mb-4" style="letter-spacing: 2px;">Trusted
+                by teams at</p>
+            <div class="logo-slider">
+                <div class="logo-track">
+                    <i class="fab fa-aws logo-item"></i>
+                    <i class="fab fa-google logo-item"></i>
+                    <i class="fab fa-microsoft logo-item"></i>
+                    <i class="fab fa-github logo-item"></i>
+                    <i class="fab fa-digital-ocean logo-item"></i>
+                    <i class="fab fa-figma logo-item"></i>
+                    <i class="fas fa-university logo-item"></i>
+                    <!-- Duplicate for infinite effect -->
+                    <i class="fab fa-aws logo-item"></i>
+                    <i class="fab fa-google logo-item"></i>
+                    <i class="fab fa-microsoft logo-item"></i>
+                    <i class="fab fa-github logo-item"></i>
+                    <i class="fab fa-digital-ocean logo-item"></i>
+                    <i class="fab fa-figma logo-item"></i>
+                    <i class="fas fa-university logo-item"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Parallax CTA -->
+    <section class="parallax-cta">
+        <div class="container">
+            <h2 class="display-4 fw-bold mb-3" data-aos="zoom-in">Ready to Modernize?</h2>
+            <p class="lead mb-5 opacity-75" data-aos="fade-up" data-aos-delay="100">
+                Join thousands of government developers building better public services today.
+            </p>
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="pricing.html" class="btn btn-danger btn-lg px-5 py-3 rounded-1 fw-bold me-3 shadow-lg">Get
+                    Started Now</a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3 rounded-1 fw-bold">Contact
+                    Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="usa-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h4 class="fw-bold mb-3">RFPMart + USWDS</h4>
+                    <p class="text-secondary max-w-400">
+                        Empowering agencies with government-ready web resources. Open source and accessible by default.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-secondary"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-secondary"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-secondary"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="fw-bold mb-3">Product</h6>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Templates</a></li>
+                        <li class="mb-2"><a href="pricing.html" class="text-decoration-none text-secondary">Pricing</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Showcase</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="fw-bold mb-3">Resources</h6>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Documentation</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">USWDS Guide</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">About</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-decoration-none text-secondary">Contact</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-5 pt-4 border-top">
+                <div class="col-12 text-center">
+                    <p class="text-secondary small mb-0">&copy; 2026 RFPMart LLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- USWDS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/js/uswds.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true, // Animation occurs only once
+            offset: 100, // Offset (in px) from the original trigger point
+        });
+
+        // Typing Effect with native JS
+        const words = ["Accessible.", "Compliant.", "Fast.", "Secure."];
+        let i = 0;
+        let timer;
+
+        function typeWriter() {
+            const heading = document.getElementById('typing-text');
+            if (!heading) return;
+
+            heading.textContent = "";
+            let word = words[i];
+            let charIndex = 0;
+
+            let typing = setInterval(() => {
+                if (charIndex < word.length) {
+                    heading.textContent += word.charAt(charIndex);
+                    charIndex++;
+                } else {
+                    clearInterval(typing);
+                    setTimeout(erase, 2000);
+                }
+            }, 150);
+        }
+
+        function erase() {
+            const heading = document.getElementById('typing-text');
+            let word = heading.textContent;
+            let charIndex = word.length;
+
+            let erasing = setInterval(() => {
+                if (charIndex > 0) {
+                    heading.textContent = word.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    clearInterval(erasing);
+                    i = (i + 1) % words.length;
+                    typeWriter();
+                }
+            }, 100);
+        }
+
+        // Start typing effect
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+        // Stats Counter Animation
+        const stats = document.querySelectorAll('.stat-number');
+
+        const animateStats = () => {
+            stats.forEach(stat => {
+                const target = +stat.getAttribute('data-target');
+                const count = +stat.innerText;
+                const increment = target / 100;
+
+                if (count < target) {
+                    stat.innerText = Math.ceil(count + increment);
+                    setTimeout(animateStats, 20); // recursion speed
+                } else {
+                    stat.innerText = target + (stat.getAttribute('data-target') > 100 ? '+' : '%');
+                }
+            });
+        }
+
+        // Trigger stats animation when in view using IntersectionObserver
+        let observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelector('.stats-section') && observer.observe(document.querySelector('.stats-section'));
+
+    </script>
+</body>
+
+</html>

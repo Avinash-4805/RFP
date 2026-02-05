@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - RFPMart + USWDS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- USWDS 3.0 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/css/uswds.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Public+Sans:wght@400;600;700&family=Source+Serif+Pro:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Custom Overrides to match the specific look */
+        body {
+            font-family: 'Public Sans', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Override Bootstrap container width */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 64rem !important;
+            }
+        }
+
+        /* Footer styling to keep it at bottom if content is short */
+        .usa-footer {
+            margin-top: auto;
+            background-color: #f0f0f0;
+            padding: 3rem 0;
+            border-top: 1px solid #e6e6e6;
+        }
+
+        /* Header Styling */
+        .top-header {
+            background-color: #1a2b4b;
+            /* Dark navy blue */
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .search-container input {
+            border-radius: 0;
+            border: none;
+            height: 48px;
+        }
+
+        .search-container button {
+            background-color: #d83933;
+            border: none;
+            border-radius: 0;
+            width: 48px;
+            color: white;
+        }
+
+        .nav-secondary {
+            border-bottom: 1px solid #e1e1e1;
+            padding: 1rem 0;
+            background: white;
+        }
+
+        .nav-secondary a {
+            color: #565c65;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 2rem;
+        }
+
+        .nav-secondary a:hover {
+            text-decoration: underline;
+            color: #1a2b4b;
+        }
+
+        .usa-button--accent-warm {
+            background-color: #d83933;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .usa-button--accent-warm:hover {
+            background-color: #b52924;
+        }
+
+        /* Map responsive wrapper */
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .section-header-bg {
+            background-color: #eaf6ff;
+            padding: 3rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Official Government Banner -->
+    <div class="bg-light border-bottom" style="font-size: 0.75rem; background-color: #f0f0f0;">
+        <div class="container py-1 d-flex align-items-center flex-wrap">
+            <div class="d-flex align-items-center me-3">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/img/us_flag_small.png" alt="U.S. flag"
+                    class="me-2" style="height: 12px; width: auto;"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PHBhdGggZmlsbD0iI2JmMGEzMCIgZD0iTTAgMGgxNnYxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDJoMTZ2MUgwWm0wIDJoMTZ2MUgwWm0wIDJoMTZ2MUgwWiIvPjxwYXRoIGZpbGw9IiMwMDI4NjgiIGQ9Ik0wIDBoOHY3SDBaIi8+PC9zdmc+';">
+                <span class="text-secondary">An official U.S. Web Design System (USWDS) template for the United States
+                    government website.</span>
+            </div>
+            <a href="#" class="text-primary text-decoration-none fw-bold small">Here's how you know <i
+                    class="fa fa-chevron-down ms-1" style="font-size: 0.7em;"></i></a>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="header-title">
+                RFPMart + USWDS
+            </div>
+            <div class="search-container d-flex">
+                <input type="text" class="form-control" placeholder="">
+                <button type="submit">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="nav-secondary">
+        <div class="container">
+            <nav class="d-flex justify-content-start">
+                <a href="#">RFPMart LLC</a>
+                <a href="#">RFPMart.com</a>
+                <a href="index.html">Home</a>
+                <a href="#">About</a>
+                <a href="#">USWDS Templates <i class="fa fa-chevron-down ms-1" style="font-size: 0.7em;"></i></a>
+                <a href="#">Design & Development <i class="fa fa-chevron-down ms-1" style="font-size: 0.7em;"></i></a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html" class="text-primary-dark fw-bold">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Section 1: Intro / Page Header -->
+    <section class="section-header-bg border-bottom">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="mb-2">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html"
+                            class="text-decoration-none text-secondary">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 fw-bold font-serif mb-3" style="font-family: 'Merriweather', serif;">Contact Our Team
+            </h1>
+            <p class="lead text-secondary max-w-600">Have questions about our templates or need support? We're here to
+                help you build better government websites.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Contact Form & Info -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <h3 class="fw-bold mb-4">Send us a message</h3>
+                    <form class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label fw-bold">First Name</label>
+                                <input type="text" class="form-control rounded-0" id="firstName" required>
+                                <div class="invalid-feedback">
+                                    Please provide a first name.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label fw-bold">Last Name</label>
+                                <input type="text" class="form-control rounded-0" id="lastName" required>
+                                <div class="invalid-feedback">
+                                    Please provide a last name.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="email" class="form-label fw-bold">Email Address</label>
+                                <input type="email" class="form-control rounded-0" id="email" required>
+                                <div class="invalid-feedback">
+                                    Please provide a valid email address.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="topic" class="form-label fw-bold">Topic</label>
+                                <select class="form-select rounded-0" id="topic" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="1">General Inquiry</option>
+                                    <option value="2">Technical Support</option>
+                                    <option value="3">Licensing</option>
+                                    <option value="4">Partnership</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select a topic.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-bold">Message</label>
+                                <textarea class="form-control rounded-0" id="message" rows="5" required></textarea>
+                                <div class="invalid-feedback">
+                                    Please enter a message.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit"
+                                    class="btn usa-button--accent-warm text-white border-0 w-100 w-md-auto mt-2">Send
+                                    Message</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <script>
+                        // Example starter JavaScript for disabling form submissions if there are invalid fields
+                        (function () {
+                            'use strict'
+
+                            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+                            var forms = document.querySelectorAll('.needs-validation')
+
+                            // Loop over them and prevent submission
+                            Array.prototype.slice.call(forms)
+                                .forEach(function (form) {
+                                    form.addEventListener('submit', function (event) {
+                                        if (!form.checkValidity()) {
+                                            event.preventDefault()
+                                            event.stopPropagation()
+                                        }
+
+                                        form.classList.add('was-validated')
+                                    }, false)
+                                })
+                        })()
+                    </script>
+                </div>
+
+                <div class="col-lg-4 offset-lg-1">
+                    <div class="bg-light p-4 rounded-1 border">
+                        <h4 class="fw-bold mb-4">Contact Information</h4>
+                        <div class="d-flex mb-3">
+                            <i class="fa fa-map-marker-alt text-primary mt-1 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Mailing Address</h6>
+                                <p class="mb-0 text-secondary">
+                                    RFPMart LLC<br>
+                                    1200 New Jersey Ave SE<br>
+                                    Washington, DC 20003
+                                </p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fa fa-phone text-primary mt-1 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Phone</h6>
+                                <p class="mb-0 text-secondary">(202) 555-0123</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <i class="fa fa-envelope text-primary mt-1 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Email</h6>
+                                <p class="mb-0 text-secondary">support@rfpmart.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Location Map -->
+    <!-- Using Google Maps Embed API or similar placeholder -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="fw-bold mb-4">Our Location</h3>
+            <div class="map-container shadow-sm border">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10335.795493035348!2d-77.03657388715822!3d38.8950367352876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7b7a660309995%3A0xc3f60965d08316!2sWashington%2C%20DC!5e0!3m2!1sen!2sus!4v1707148500000!5m2!1sen!2sus"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Department Directory -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="fw-bold mb-4">Department Directory</h3>
+            <div class="table-responsive">
+                <table class="table table-hover border">
+                    <thead class="bg-light">
+                        <tr>
+                            <th scope="col" class="py-3 px-4">Department</th>
+                            <th scope="col" class="py-3 px-4">Contact Person</th>
+                            <th scope="col" class="py-3 px-4">Email</th>
+                            <th scope="col" class="py-3 px-4">Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-3 px-4 fw-bold">General Inquiries</td>
+                            <td class="py-3 px-4">Help Desk</td>
+                            <td class="py-3 px-4"><a href="#" class="text-primary">info@rfpmart.com</a></td>
+                            <td class="py-3 px-4">Mon-Fri, 9am-5pm EST</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-bold">Technical Support</td>
+                            <td class="py-3 px-4">Sarah Jenkins</td>
+                            <td class="py-3 px-4"><a href="#" class="text-primary">tech@rfpmart.com</a></td>
+                            <td class="py-3 px-4">24/7</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-bold">Sales & Licensing</td>
+                            <td class="py-3 px-4">Michael Ross</td>
+                            <td class="py-3 px-4"><a href="#" class="text-primary">sales@rfpmart.com</a></td>
+                            <td class="py-3 px-4">Mon-Fri, 8am-6pm EST</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-bold">Media Relations</td>
+                            <td class="py-3 px-4">David Chen</td>
+                            <td class="py-3 px-4"><a href="#" class="text-primary">press@rfpmart.com</a></td>
+                            <td class="py-3 px-4">By appointment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="usa-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4 class="fw-bold mb-3">RFPMart + USWDS</h4>
+                    <p class="text-secondary">Empowering agencies with government-ready web resources.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-secondary small">&copy; 2026 RFPMart LLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- USWDS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/js/uswds.min.js"></script>
+</body>
+
+</html>
