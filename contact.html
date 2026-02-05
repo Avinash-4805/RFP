@@ -7,6 +7,7 @@
     <title>Contact Us - RFPMart + USWDS</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/img/css/style.css">
     <!-- USWDS 3.0 CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.5.0/css/uswds.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -19,112 +20,7 @@
         href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Public+Sans:wght@400;600;700&family=Source+Serif+Pro:wght@700&display=swap"
         rel="stylesheet">
 
-    <style>
-        /* Custom Overrides to match the specific look */
-        body {
-            font-family: 'Public Sans', sans-serif;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
 
-        /* Override Bootstrap container width */
-        @media (min-width: 1200px) {
-            .container {
-                max-width: 64rem !important;
-            }
-        }
-
-        /* Footer styling to keep it at bottom if content is short */
-        .usa-footer {
-            margin-top: auto;
-            background-color: #f0f0f0;
-            padding: 3rem 0;
-            border-top: 1px solid #e6e6e6;
-        }
-
-        /* Header Styling */
-        .top-header {
-            background-color: #1a2b4b;
-            /* Dark navy blue */
-            color: white;
-            padding: 1.5rem 0;
-        }
-
-        .header-title {
-            font-weight: 700;
-            font-size: 1.5rem;
-        }
-
-        .search-container input {
-            border-radius: 0;
-            border: none;
-            height: 48px;
-        }
-
-        .search-container button {
-            background-color: #d83933;
-            border: none;
-            border-radius: 0;
-            width: 48px;
-            color: white;
-        }
-
-        .nav-secondary {
-            border-bottom: 1px solid #e1e1e1;
-            padding: 1rem 0;
-            background: white;
-        }
-
-        .nav-secondary a {
-            color: #565c65;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-right: 2rem;
-        }
-
-        .nav-secondary a:hover {
-            text-decoration: underline;
-            color: #1a2b4b;
-        }
-
-        .usa-button--accent-warm {
-            background-color: #d83933;
-            font-size: 1.1rem;
-            padding: 1rem 2rem;
-            font-weight: 700;
-            border-radius: 5px;
-        }
-
-        .usa-button--accent-warm:hover {
-            background-color: #b52924;
-        }
-
-        /* Map responsive wrapper */
-        .map-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            /* 16:9 aspect ratio */
-            height: 0;
-            overflow: hidden;
-        }
-
-        .map-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .section-header-bg {
-            background-color: #eaf6ff;
-            padding: 3rem 0;
-        }
-    </style>
 </head>
 
 <body>
